@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Gift, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Gift, Loader2 } from "lucide-react";
 import { motion } from "motion/react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -51,7 +51,13 @@ export default function ProductGrid() {
         className="py-30 bg-linear-to-b from-white to-rose-50/30 relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-secondary transition-colors font-medium py-3"
+          >
+            <ArrowLeft className="w-5 h-5" /> Kembali ke home
+          </Link>{" "}
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +98,6 @@ export default function ProductGrid() {
               </motion.div>
             )}
           </div>
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +116,6 @@ export default function ProductGrid() {
               </button>
             ))}
           </motion.div>
-
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-20 w-full">
               <Loader2 className="w-10 h-10 text-secondary animate-spin mb-4" />
