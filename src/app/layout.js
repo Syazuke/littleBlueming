@@ -1,38 +1,35 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "./components/moleculs/Navbar";
 import { Footer } from "./components/moleculs/Footer";
 import { FloatingActions } from "./components/moleculs/FloatingActions";
-
+import { Chrome } from "./components/moleculs/Chrome";
 import AuthProvider from "./components/moleculs/AuthProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata = {
   title: "Little Blueming",
-  description: "The Perfect Gift",
+  description: "The Perfect Gift. Buket satin, artificial, makanan, dan uang.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="id" className={bricolage.variable}>
+      <body>
         <AuthProvider>
-          <Navbar />
+          <Chrome>
+            <Navbar />
+          </Chrome>
           {children}
-          <Footer />
-          <FloatingActions />
+          <Chrome>
+            <Footer />
+            <FloatingActions />
+          </Chrome>
         </AuthProvider>
       </body>
     </html>

@@ -39,3 +39,25 @@ export async function PUT(request, { params }) {
     );
   }
 }
+
+export async function DELETE(request, { params }) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session || session.user.email !== "admin@buket.com") {
+      return NextResponse.json(
+        { error: "Tidak diizinkan! Anda bukan admin." },
+        { status: 401 },
+      );
+    }
+
+    const { id } = await params;
+    await prisma.product.delete({ where: { id: id } });
+
+    return NextResponse.json({ message: "Product berhasil dihapus" });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Gagal menghapus product", detail: error.message },
+      { status: 500 },
+    );
+  }
+}

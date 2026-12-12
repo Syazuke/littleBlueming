@@ -1,108 +1,121 @@
 "use client";
 
-import logo from "@/app/assets/logo.jpeg";
-import { quickLinks } from "@/app/libs/footers";
-import { Menu, X } from "lucide-react";
-import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { waLink } from "@/app/libs/format";
+
+const HOME_LINKS = [
+  { label: "Katalog", href: "#katalog" },
+  { label: "Custom buket", href: "#custom" },
+  { label: "Cara pesan", href: "#cara-pesan" },
+  { label: "Tentang kami", href: "#tentang" },
+];
+const PRODUCT_LINKS = [
+  { label: "Produk", href: "#produk" },
+  { label: "Tentang kami", href: "#tentang" },
+];
 
 export function Navbar() {
-  const pathName = usePathname();
-  if (pathName.endsWith("/login")) {
-    return null;
-  }
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProduct = pathname === "/product";
+  const links = isHome ? HOME_LINKS : isProduct ? PRODUCT_LINKS : [];
+  // Halaman tanpa hero gradient memakai pill solid sejak awal.
+  const solid = !isHome && !isProduct;
+  const defaultActive = isProduct ? "#produk" : null;
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(defaultActive);
+  const hold = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    setOpen(false);
+  }, [pathname]);
 
-  const displayedLinks =
-    pathName === "/"
-      ? quickLinks
-      : quickLinks.filter((item) =>
-          ["Home", "Product", "Tentang Kami"].includes(item.label),
-        );
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 60);
+      if (Date.now() < hold.current) return;
+      const vh = window.innerHeight;
+      let cur = defaultActive;
+      for (const l of links) {
+        const el = document.querySelector(l.href);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        const on =
+          el.tagName === "FOOTER"
+            ? r.top < vh * 0.65
+            : r.top <= 200 && r.bottom > 200;
+        if (on) cur = l.href;
+      }
+      setActive(cur);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  const cls = [
+    "lb-nav",
+    scrolled || solid ? "is-scrolled" : "",
+    solid ? "lb-nav--solid" : "",
+    open ? "is-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-primary/70 backdrop-blur-xl shadow-lg shadow-rose-500/5"
-          : "bg-primary/50 backdrop-blur-md"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="shrink-0 group cursor-pointer">
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <div className="absolute inset-0 bg-linear-to-r from-sky-500 to-blue-700 blur-lg opacity-30 group-hover:opacity-50 transition-opacity"></div>
-                <Image
-                  src={logo}
-                  alt="logo"
-                  className="w-10 h-10 relative rounded-full"
-                />
-              </div>
-              <h1 className="text-2xl font-serif bg-clip-text text-secondary">
-                Little Blueming
-              </h1>
-            </div>
-          </div>
+    <nav className={cls} aria-label="Menu utama">
+      <Link className="lb-logo" href="/" aria-label="Little Blueming, ke beranda">
+        <span className="lb-lm" />
+        <span className="lb-lw" />
+      </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
-            {displayedLinks.map((item, i) => (
-              <a
-                key={i}
-                href={item.href}
-                className="relative px-4 py-2 text-secondary hover:text-black transition-colors group"
-              >
-                <span className="relative z-10">{item.label}</span>
-                <div className="absolute inset-0 bg-linear-to-r from-sky-100 to-secondary rounded-full scale-0 group-hover:scale-100 transition-transform"></div>
-              </a>
-            ))}
-          </div>
-
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-secondary hover:bg-sky-50 rounded-lg transition-colors focus:outline-none"
-              aria-label="Toggle menu"
+      {links.length > 0 && (
+        <div className="lb-links">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={active === l.href ? "location" : undefined}
+              onClick={() => {
+                hold.current = Date.now() + 900;
+                setActive(l.href);
+                setOpen(false);
+              }}
             >
-              {isMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
+              {l.label}
+            </a>
+          ))}
         </div>
+      )}
 
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-secondary">
-            <div className="flex flex-col space-y-2">
-              {displayedLinks.map((item, i) => (
-                <a
-                  key={i}
-                  href={item.href}
-                  className="text-gray-700 hover:text-secondary hover:bg-sky-50 px-4 py-3 rounded-xl transition-all"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+      <a
+        className="lb-btn lb-nav-cta"
+        href={waLink("Halo Little Blueming, saya mau pesan buket")}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Pesan
+      </a>
+      {links.length > 0 && (
+        <button
+          type="button"
+          className="lb-burger"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "✕" : "☰"}
+        </button>
+      )}
     </nav>
   );
 }

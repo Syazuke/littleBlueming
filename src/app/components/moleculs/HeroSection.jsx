@@ -1,130 +1,49 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { rp } from "@/app/libs/format";
 
-import { Sparkles, Heart, ChevronLeft, ChevronRight } from "lucide-react";
-import { motion } from "framer-motion"; // Pastikan menggunakan "framer-motion" (bukan "motion/react" jika error)
-import { slides } from "@/app/libs/producs"; // Pastikan file data slides ini sudah ada
-
-// --- IMPORT SWIPER ---
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, EffectFade } from "swiper/modules";
-
-// --- IMPORT CSS SWIPER WAJIB ---
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/effect-fade";
-import { useRouter } from "next/navigation";
-
-export function HeroSection() {
-  const router = useRouter();
-  const handleOpenWa = () => {
-    window.open("https://wa.me/+6285188083810");
-  };
-
-  const handleOpenProduct = () => {
-    router.push("/product");
-  };
-
+function Tag({ product, cls }) {
   return (
-    <section
-      id="home"
-      className="relative h-[80vh] md:h-screen overflow-hidden mt-16 md:mt-20 group"
-    >
-      <Swiper
-        modules={[Autoplay, Navigation, EffectFade]}
-        effect="fade"
-        speed={1000}
-        loop={true}
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-        }}
-        navigation={{
-          nextEl: ".custom-next-btn",
-          prevEl: ".custom-prev-btn",
-        }}
-        className="w-full h-full"
-      >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={index} className="relative w-full h-full">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${slide.image})` }}
-            >
-              <div className="absolute inset-0 bg-linear-to-br from-blue-900/60 to-black/40" />
-            </div>
+    <div className={`lb-gt ${cls}`}>
+      <div className="lb-gt-ph">
+        {product.image && (
+          <Image src={product.image} alt={product.name} fill sizes="160px" priority />
+        )}
+      </div>
+      {product.name}
+      <span>{rp(product.price)}</span>
+    </div>
+  );
+}
 
-            {/* KONTEN TEKS & TOMBOL */}
-            <div className="relative h-full flex items-center justify-center text-center px-4 z-10">
-              <div className="max-w-4xl">
-                <motion.div
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  className="inline-flex items-center gap-2 px-6 py-2 bg-white/20 backdrop-blur-md rounded-full mb-6 border border-white/30"
-                >
-                  <Sparkles className="w-4 h-4 text-white" />
-                  <span className="text-white text-sm tracking-wide">
-                    Little Blueming
-                  </span>
-                </motion.div>
-
-                <motion.h2
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
-                  className="text-4xl md:text-6xl lg:text-7xl text-white mb-6 font-serif leading-tight drop-shadow-lg"
-                >
-                  {slide.title}
-                </motion.h2>
-
-                <motion.p
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                  className="text-lg md:text-2xl text-white/90 mb-10 font-light max-w-2xl mx-auto drop-shadow-md"
-                >
-                  {slide.subtitle}
-                </motion.p>
-
-                <motion.div
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                  className="flex gap-4 justify-center flex-wrap"
-                >
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={handleOpenWa}
-                    className="group relative px-8 md:px-10 py-4 bg-white text-secondary rounded-full shadow-xl hover:shadow-secondary/40 transition-all flex items-center gap-2 overflow-hidden"
-                  >
-                    <span className="relative z-10 font-bold">
-                      Pesan Sekarang
-                    </span>
-                    <Heart className="w-5 h-5 relative z-10 group-hover:fill-current transition-all group-hover:scale-110" />
-                  </motion.button>
-
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={handleOpenProduct}
-                    className="px-8 md:px-10 py-4 bg-white/10 backdrop-blur-md text-white rounded-full border border-white/50 hover:bg-white/20 transition-all font-semibold shadow-xl"
-                  >
-                    Lihat Koleksi
-                  </motion.button>
-                </motion.div>
-              </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-      <button className="custom-prev-btn absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 lg:p-4 bg-white/40 backdrop-blur-md rounded-full hover:bg-white transition-all shadow-md opacity-0 group-hover:opacity-100 disabled:opacity-0 cursor-pointer">
-        <ChevronLeft className="w-6 h-6 text-secondary" />
-      </button>
-      <button className="custom-next-btn absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 lg:p-4 bg-white/40 backdrop-blur-md rounded-full hover:bg-white transition-all shadow-md opacity-0 group-hover:opacity-100 disabled:opacity-0 cursor-pointer">
-        <ChevronRight className="w-6 h-6 text-secondary" />
-      </button>
-    </section>
+export function HeroSection({ products = [] }) {
+  const [a, b] = products;
+  return (
+    <header className="lb-top" id="top">
+      <div className="lb-wrap lb-hero">
+        <div className="lb-hl">
+          <h1>Bikin harimu lebih berbunga.</h1>
+          <p>
+            Buket satin, uang, snack, dan artificial untuk wisuda, ulang tahun,
+            dan momen lain yang layak dirayakan. Warna dan isinya bisa kamu atur
+            sendiri.
+          </p>
+          <div className="lb-btns">
+            <Link className="lb-btn lb-btn--white" href="/product">
+              Lihat koleksi
+            </Link>
+            <a className="lb-btn lb-btn--line" href="#custom">
+              Buat buket custom
+            </a>
+          </div>
+        </div>
+        {a && (
+          <div className="lb-hr" aria-hidden="true">
+            <Tag product={a} cls="lb-g1" />
+            {b && <Tag product={b} cls="lb-g2" />}
+          </div>
+        )}
+      </div>
+    </header>
   );
 }

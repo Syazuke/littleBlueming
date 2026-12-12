@@ -1,127 +1,95 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react"; // Tambahkan EyeOff jika ingin ikonnya berubah saat ditekan
-import { signIn } from "next-auth/react"; // Import fungsi signIn dari NextAuth
+import Link from "next/link";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useState } from "react";
 
 const FormLogin = () => {
   const router = useRouter();
-
-  // State untuk menyimpan ketikan user dan status form
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false); // State untuk fitur toggle password
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
-    setError("");
+    setFormError("");
+    const v = email.trim();
+    const err = {};
+    if (!v) err.email = "Isi email dulu.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+      err.email = "Format email belum benar, contoh: nama@email.com.";
+    if (!password) err.password = "Isi password dulu.";
+    setErrors(err);
+    if (Object.keys(err).length) return;
 
-    // Panggil NextAuth untuk login
-    const res = await signIn("credentials", {
-      email,
-      password,
-      redirect: false, // Tahan redirect otomatis agar kita bisa menangkap pesan error
-    });
+    setIsLoading(true);
+    const res = await signIn("credentials", { email: v, password, redirect: false });
 
     if (res?.error) {
-      // Jika gagal, tampilkan pesan error
-      setError("Email atau password yang kamu masukkan salah.");
+      setFormError("Email atau password salah. Coba lagi.");
       setIsLoading(false);
     } else {
-      // Jika berhasil, arahkan ke halaman utama (atau dashboard admin)
-      router.push("/");
+      router.push("/dashboard");
+      router.refresh();
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-primary w-full overflow-hidden flex justify-center items-center p-8">
-      {/* Background Ornaments */}
-      <div
-        className="absolute top-0 right-0 z-1 w-160 h-160 rounded-full 
-                      bg-[radial-gradient(circle,rgba(45,85,251,0.5)_0%,transparent_60%)] 
-                      blur-3xl -translate-y-1/2 translate-x-1/2"
-      ></div>
-      <div
-        className="absolute bottom-0 left-0 z-1 w-200 h-200 rounded-full 
-                      bg-[radial-gradient(circle,rgba(45,85,251,0.4)_0%,transparent_60%)] 
-                      blur-3xl translate-y-1/2 -translate-x-1/3"
-      ></div>
-
-      <h1 className="absolute top-8 left-8 text-white font-bold text-2xl z-10">
-        Little Blueming
-      </h1>
-
-      <form
-        onSubmit={handleLogin}
-        className="relative z-10 flex flex-col gap-5 bg-white h-fit w-full max-w-lg rounded-3xl px-12 py-10 shadow-2xl"
-      >
-        <h1 className="text-center font-bold text-xl md:text-3xl text-gray-950 mb-2">
-          Login to your account
-        </h1>
-
-        {/* Notifikasi Error */}
-        {error && (
-          <div className="bg-red-50 border border-red-200 text-red-600 text-sm p-3 rounded-xl text-center">
-            {error}
-          </div>
-        )}
-
-        {/* Input Email */}
-        <div className="flex flex-col gap-1.5">
-          <p className="text-sm font-medium text-gray-700">Email</p>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="border border-gray-300 rounded-xl px-4 py-3 text-sm w-full focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition"
-            placeholder="admin@buket.com"
-          />
+    <div className="lb-login">
+      <aside className="lb-side">
+        <Link className="lb-logo" href="/" aria-label="Little Blueming, ke beranda">
+          <span className="lb-lm" />
+          <span className="lb-lw" />
+        </Link>
+        <div>
+          <h1>Selamat datang kembali.</h1>
+          <p>Masuk untuk mengelola katalog buket Little Blueming.</p>
         </div>
-
-        {/* Input Password */}
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between items-center">
-            <p className="text-sm font-medium text-gray-700">Password</p>
+        <div className="lb-gt" aria-hidden="true">
+          <div className="lb-gt-ph" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "#4860ba" }}>
+            <span className="lb-lm" style={{ width: 64, height: 62 }} />
           </div>
-          <div className="relative w-full">
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="border border-gray-300 rounded-xl px-4 py-3 pr-12 text-sm w-full focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition"
-              placeholder="Enter your password"
-            />
-            {/* Tombol Toggle Mata */}
-            <div
-              className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 hover:text-gray-600"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? (
-                <EyeOff className="w-5 h-5" />
-              ) : (
-                <Eye className="w-5 h-5" />
-              )}
+          The Perfect Gift
+          <span>Little Blueming</span>
+        </div>
+      </aside>
+
+      <main className="lb-main">
+        <div className="lb-box">
+          <Link className="lb-back" href="/">Kembali ke beranda</Link>
+          <h2>Masuk ke akun admin</h2>
+          <p className="lb-lead">Gunakan email dan password yang terdaftar.</p>
+
+          <form onSubmit={handleLogin} noValidate>
+            {formError && <div className="lb-alert" role="alert">{formError}</div>}
+
+            <div className={`lb-fld ${errors.email ? "is-err" : ""}`}>
+              <label htmlFor="email">Email</label>
+              <input id="email" className="lb-in" type="email" inputMode="email" autoComplete="username" placeholder="nama@email.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errors.email} />
+              <div className="lb-msg" aria-live="polite">{errors.email}</div>
             </div>
-          </div>
-        </div>
 
-        {/* Tombol Submit */}
-        <button
-          className="bg-secondary hover:bg-secondary/90 transition rounded-xl py-3.5 mt-3 shadow-lg shadow-secondary/20 disabled:opacity-70 disabled:cursor-not-allowed"
-          type="submit"
-          disabled={isLoading}
-        >
-          <p className="text-white text-sm font-semibold tracking-wide">
-            {isLoading ? "Menghubungkan..." : "Login now"}
-          </p>
-        </button>
-      </form>
+            <div className={`lb-fld ${errors.password ? "is-err" : ""}`}>
+              <label htmlFor="pw">Password</label>
+              <div className="lb-inp">
+                <input id="pw" className="lb-in" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Masukkan password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!errors.password} />
+                <button type="button" className="lb-toggle" aria-pressed={showPassword} onClick={() => setShowPassword((s) => !s)}>
+                  {showPassword ? "Sembunyikan" : "Tampilkan"}
+                </button>
+              </div>
+              <div className="lb-msg" aria-live="polite">{errors.password}</div>
+            </div>
+
+            <button className="lb-submit" type="submit" disabled={isLoading}>
+              {isLoading ? "Memeriksa…" : "Masuk"}
+            </button>
+          </form>
+        </div>
+      </main>
     </div>
   );
 };

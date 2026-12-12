@@ -1,12 +1,17 @@
-import LogoutButton from "../components/moleculs/LogoutButton";
+import { getServerSession } from "next-auth/next";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/app/libs/authOptions";
+import { ADMIN_EMAIL } from "@/app/libs/format";
+import DashboardApp from "../components/moleculs/DashboardApp";
 
-export default function DashboardAdmin() {
-  return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Selamat Datang, Admin Delima!</h1>
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Dashboard Admin – Little Blueming" };
 
-      {/* Tombol logout dipanggil di sini */}
-      <LogoutButton />
-    </div>
-  );
+export default async function DashboardPage() {
+  // Pemeriksaan di server: hanya admin yang boleh membuka halaman ini.
+  const session = await getServerSession(authOptions);
+  if (!session || session.user?.email !== ADMIN_EMAIL) {
+    redirect("/login");
+  }
+  return <DashboardApp name={session.user?.name || "admin"} />;
 }

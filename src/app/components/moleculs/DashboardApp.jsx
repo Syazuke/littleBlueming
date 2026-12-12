@@ -1,0 +1,235 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { signOut } from "next-auth/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import EditProductModal from "../atoms/EditProductModal";
+import { CATEGORIES, rp } from "@/app/libs/format";
+
+const LABEL = { Uang: "Buket uang" };
+
+export default function DashboardApp({ name }) {
+  const [view, setView] = useState("ringkasan");
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [q, setQ] = useState("");
+  const [kind, setKind] = useState("Semua jenis");
+  const [editing, setEditing] = useState(null);
+  const [toDelete, setToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [toast, setToast] = useState("");
+  const confirmRef = useRef(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const res = await fetch("/api/products", { cache: "no-store" });
+      if (!res.ok) throw new Error("gagal");
+      setProducts(await res.json());
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  useEffect(() => {
+    const sync = () => setView(location.hash === "#katalog" ? "katalog" : "ringkasan");
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  useEffect(() => {
+    const d = confirmRef.current;
+    if (!d) return;
+    if (toDelete && !d.open) d.showModal();
+    if (!toDelete && d.open) d.close();
+  }, [toDelete]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const counts = useMemo(() => {
+    const c = {};
+    CATEGORIES.forEach((k) => (c[k] = products.filter((p) => p.category === k).length));
+    return c;
+  }, [products]);
+  const max = Math.max(1, ...Object.values(counts));
+
+  const filtered = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return products.filter(
+      (p) =>
+        (kind === "Semua jenis" || p.category === kind) &&
+        p.name.toLowerCase().includes(s),
+    );
+  }, [products, q, kind]);
+
+  async function confirmDelete() {
+    if (!toDelete) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/products/${toDelete.id}`, { method: "DELETE" });
+      const data = await res.json();
+      if (res.ok) {
+        setProducts((l) => l.filter((p) => p.id !== toDelete.id));
+        setToast("Buket dihapus.");
+      } else {
+        setToast(data.error || "Gagal menghapus buket.");
+      }
+    } catch {
+      setToast("Koneksi bermasalah. Buket belum dihapus.");
+    } finally {
+      setDeleting(false);
+      setToDelete(null);
+    }
+  }
+
+  const recent = products.slice(0, 4);
+
+  return (
+    <div className="lb-app">
+      <aside className="lb-sb">
+        <div className="lb-logo" role="img" aria-label="Little Blueming">
+          <span className="lb-lm" />
+          <span className="lb-lw" />
+        </div>
+        <a href="#ringkasan" aria-current={view === "ringkasan" ? "page" : undefined}>Ringkasan</a>
+        <a href="#katalog" aria-current={view === "katalog" ? "page" : undefined}>Katalog</a>
+        <Link href="/upload">Tambah buket</Link>
+        <div className="lb-sp" />
+        <Link href="/">Buka toko</Link>
+        <button className="lb-lk" type="button" onClick={() => signOut({ callbackUrl: "/login" })}>
+          Keluar
+        </button>
+      </aside>
+
+      <main className="lb-mn">
+        {view === "ringkasan" ? (
+          <section>
+            <div className="lb-banner">
+              <h1>Halo, {name}.</h1>
+              <p>
+                {loading
+                  ? "Memuat katalog…"
+                  : loadError
+                    ? "Katalog belum bisa dimuat."
+                    : `${products.length} buket di katalog.`}
+              </p>
+              <div className="lb-btns">
+                <Link className="lb-btn lb-btn--white" href="/upload">Tambah buket</Link>
+                <a className="lb-btn lb-btn--line" href="#katalog">Buka katalog</a>
+              </div>
+            </div>
+
+            <div className="lb-cols">
+              <div>
+                <h2>Buket per jenis</h2>
+                {CATEGORIES.map((k) => (
+                  <div className="lb-barrow" key={k}>
+                    <span>{LABEL[k] || k}</span>
+                    <i><b style={{ width: `${(counts[k] / max) * 100}%` }} /></i>
+                    <span>{counts[k]}</span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <h2>Terakhir ditambahkan</h2>
+                {recent.length === 0 ? (
+                  <p className="lb-muted">Belum ada buket. Tambahkan yang pertama lewat tombol di atas.</p>
+                ) : (
+                  recent.map((p) => (
+                    <div className="lb-recent" key={p.id}>
+                      <Image src={p.image} alt="" width={48} height={48} />
+                      <span><b>{p.name}</b><br /><span className="lb-muted">{rp(p.price)}</span></span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section>
+            <div className="lb-dhead">
+              <h1>Katalog</h1>
+              <Link className="lb-btn lb-btn--fill" href="/upload">Tambah buket</Link>
+            </div>
+
+            <div className="lb-tools">
+              <input className="lb-in" type="search" placeholder="Cari nama buket" aria-label="Cari nama buket" value={q} onChange={(e) => setQ(e.target.value)} />
+              <select className="lb-sel" aria-label="Filter jenis" value={kind} onChange={(e) => setKind(e.target.value)}>
+                <option>Semua jenis</option>
+                {CATEGORIES.map((k) => (<option key={k} value={k}>{LABEL[k] || k}</option>))}
+              </select>
+            </div>
+
+            {loading ? (
+              <p className="lb-muted">Memuat katalog…</p>
+            ) : loadError ? (
+              <div className="lb-state">
+                <b>Katalog belum bisa dimuat.</b>
+                <button type="button" className="lb-btn lb-btn--out" onClick={load}>Coba lagi</button>
+              </div>
+            ) : (
+              <>
+                <div className="lb-rh" aria-hidden="true">
+                  <span /><span>Nama</span><span>Jenis</span><span>Harga</span><span />
+                </div>
+                {filtered.map((p) => (
+                  <div className="lb-row" key={p.id}>
+                    <div className="lb-th"><Image src={p.image} alt="" fill sizes="48px" /></div>
+                    <div className="lb-nm">{p.name}</div>
+                    <div className="lb-ct">{LABEL[p.category] || p.category}</div>
+                    <div className="lb-pr">{rp(p.price)}</div>
+                    <div className="lb-ac">
+                      <button type="button" onClick={() => setEditing(p)}>Ubah</button>
+                      <button type="button" className="lb-del" onClick={() => setToDelete(p)}>Hapus</button>
+                    </div>
+                  </div>
+                ))}
+                {filtered.length === 0 && (
+                  <div className="lb-state">
+                    <b>Tidak ada buket yang cocok.</b>
+                    Ubah kata pencarian atau filter, atau tambah buket baru.
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        )}
+      </main>
+
+      <EditProductModal isOpen={!!editing} product={editing} onClose={() => setEditing(null)} onSaved={load} />
+
+      <dialog ref={confirmRef} className="lb-dlg" onClose={() => setToDelete(null)} aria-labelledby="del-title">
+        <div className="lb-dlg-body">
+          <h2 id="del-title">Hapus “{toDelete?.name}”?</h2>
+          <p className="lb-muted">Buket ini dihapus dari katalog dan tidak bisa dikembalikan.</p>
+          <div className="lb-dlg-act" style={{ marginTop: 20 }}>
+            <button type="button" className="lb-btn lb-btn--out" onClick={() => setToDelete(null)} disabled={deleting}>Batal</button>
+            <button type="button" className="lb-btn lb-btn--danger" onClick={confirmDelete} disabled={deleting}>
+              {deleting ? "Menghapus…" : "Hapus buket"}
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      {toast && (
+        <div role="status" style={{ position: "fixed", left: "50%", bottom: 24, transform: "translateX(-50%)", zIndex: 60, background: "#131b45", color: "#fff", borderRadius: 999, padding: "12px 22px", boxShadow: "0 12px 30px rgba(19,27,69,.4)", maxWidth: "calc(100% - 24px)" }}>
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
