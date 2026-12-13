@@ -5,6 +5,7 @@ import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import EditProductModal from "../atoms/EditProductModal";
+import PasswordForm from "./PasswordForm";
 import { CATEGORIES, rp } from "@/app/libs/format";
 
 const LABEL = { Uang: "Buket uang" };
@@ -41,7 +42,7 @@ export default function DashboardApp({ name }) {
   }, [load]);
 
   useEffect(() => {
-    const sync = () => setView(location.hash === "#katalog" ? "katalog" : "ringkasan");
+    const sync = () => setView(location.hash === "#katalog" ? "katalog" : location.hash === "#akun" ? "akun" : "ringkasan");
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -108,6 +109,7 @@ export default function DashboardApp({ name }) {
         <a href="#ringkasan" aria-current={view === "ringkasan" ? "page" : undefined}>Ringkasan</a>
         <a href="#katalog" aria-current={view === "katalog" ? "page" : undefined}>Katalog</a>
         <Link href="/upload">Tambah buket</Link>
+        <a href="#akun" aria-current={view === "akun" ? "page" : undefined}>Ganti password</a>
         <div className="lb-sp" />
         <Link href="/">Buka toko</Link>
         <button className="lb-lk" type="button" onClick={() => signOut({ callbackUrl: "/login" })}>
@@ -159,6 +161,8 @@ export default function DashboardApp({ name }) {
               </div>
             </div>
           </section>
+        ) : view === "akun" ? (
+          <PasswordForm />
         ) : (
           <section>
             <div className="lb-dhead">
