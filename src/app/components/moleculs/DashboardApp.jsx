@@ -22,6 +22,7 @@ export default function DashboardApp({ name }) {
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState("");
+  const [menu, setMenu] = useState(false);
   const confirmRef = useRef(null);
 
   const load = useCallback(async () => {
@@ -105,20 +106,34 @@ export default function DashboardApp({ name }) {
 
   return (
     <div className="lb-app">
-      <aside className="lb-sb">
-        <div className="lb-logo" role="img" aria-label="Little Blueming">
-          <span className="lb-lm" />
-          <span className="lb-lw" />
+      <aside className={`lb-sb${menu ? " is-open" : ""}`}>
+        <div className="lb-sbtop">
+          <div className="lb-logo" role="img" aria-label="Little Blueming">
+            <span className="lb-lm" />
+            <span className="lb-lw" />
+          </div>
+          <button
+            type="button"
+            className="lb-sbburger"
+            aria-label={menu ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menu}
+            aria-controls="dash-menu"
+            onClick={() => setMenu((m) => !m)}
+          >
+            {menu ? "✕" : "☰"}
+          </button>
         </div>
-        <a href="#ringkasan" aria-current={view === "ringkasan" ? "page" : undefined}>Ringkasan</a>
-        <a href="#katalog" aria-current={view === "katalog" ? "page" : undefined}>Katalog</a>
-        <a href="#tambah" aria-current={view === "tambah" ? "page" : undefined}>Tambah buket</a>
-        <a href="#akun" aria-current={view === "akun" ? "page" : undefined}>Ganti password</a>
-        <div className="lb-sp" />
-        <Link href="/">Buka toko</Link>
-        <button className="lb-lk" type="button" onClick={() => signOut({ callbackUrl: "/login" })}>
-          Keluar
-        </button>
+        <nav id="dash-menu" className="lb-sbnav" aria-label="Menu dashboard" onClick={() => setMenu(false)}>
+          <a href="#ringkasan" aria-current={view === "ringkasan" ? "page" : undefined}>Ringkasan</a>
+          <a href="#katalog" aria-current={view === "katalog" ? "page" : undefined}>Katalog</a>
+          <a href="#tambah" aria-current={view === "tambah" ? "page" : undefined}>Tambah buket</a>
+          <a href="#akun" aria-current={view === "akun" ? "page" : undefined}>Ganti password</a>
+          <div className="lb-sp" />
+          <Link href="/">Buka toko</Link>
+          <button className="lb-lk" type="button" onClick={() => signOut({ callbackUrl: "/login" })}>
+            Keluar
+          </button>
+        </nav>
       </aside>
 
       <main className="lb-mn">

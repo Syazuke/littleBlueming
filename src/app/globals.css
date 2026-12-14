@@ -412,3 +412,18 @@ h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
 .lb-pagehead { text-align: center; margin-bottom: 22px; }
 .lb-pagehead h1 { font-size: clamp(34px, 4.6vw, 48px); margin-bottom: 8px; }
 .lb-card { margin-left: auto; margin-right: auto; }
+
+/* ===== Dashboard: menu hamburger di HP ===== */
+.lb-sbtop { display: block; }
+.lb-sbnav { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; }
+.lb-sbburger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1e2a66; color: #fff; font-size: 20px; align-items: center; justify-content: center; }
+@media (max-width: 860px) {
+  .lb-app { align-content: start; }
+  .lb-sb { position: sticky; top: 0; z-index: 30; align-self: start; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; padding: 10px 16px; border-radius: 0 0 24px 24px; }
+  .lb-sbtop { display: flex; align-items: center; justify-content: space-between; }
+  .lb-sb .lb-logo { flex: none; padding: 0; }
+  .lb-sbburger { display: flex; }
+  .lb-sbnav { display: none; padding: 12px 0 6px; gap: 4px; }
+  .lb-sb.is-open .lb-sbnav { display: flex; }
+  .lb-sb .lb-sbnav a, .lb-sb .lb-sbnav button.lb-lk { width: 100%; padding: 12px 14px; }
+}

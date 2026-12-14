@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
-import { waLink } from "@/app/libs/format";
+import { ADMIN_EMAIL, waLink } from "@/app/libs/format";
 
 const HOME_LINKS = [
   { label: "Katalog", href: "#katalog" },
@@ -18,6 +19,8 @@ const PRODUCT_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.email === ADMIN_EMAIL;
   const isHome = pathname === "/";
   const isProduct = pathname === "/product";
   const links = isHome ? HOME_LINKS : isProduct ? PRODUCT_LINKS : [];
@@ -97,14 +100,20 @@ export function Navbar() {
         </div>
       )}
 
-      <a
-        className="lb-btn lb-nav-cta"
-        href={waLink("Halo Little Blueming, saya mau pesan buket")}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Pesan
-      </a>
+      {isAdmin ? (
+        <Link className="lb-btn lb-nav-cta" href="/dashboard">
+          Dashboard
+        </Link>
+      ) : (
+        <a
+          className="lb-btn lb-nav-cta"
+          href={waLink("Halo Little Blueming, saya mau pesan buket")}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pesan
+        </a>
+      )}
       {links.length > 0 && (
         <button
           type="button"
