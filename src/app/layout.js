@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "./components/moleculs/Navbar";
@@ -5,6 +6,7 @@ import { Footer } from "./components/moleculs/Footer";
 import { FloatingActions } from "./components/moleculs/FloatingActions";
 import { Chrome } from "./components/moleculs/Chrome";
 import AuthProvider from "./components/moleculs/AuthProvider";
+import RouteProgress from "./components/atoms/RouteProgress";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -22,6 +24,9 @@ export default function RootLayout({ children }) {
     <html lang="id" className={bricolage.variable}>
       <body>
         <AuthProvider>
+          <Suspense fallback={null}>
+            <RouteProgress />
+          </Suspense>
           <Chrome>
             <Navbar />
           </Chrome>

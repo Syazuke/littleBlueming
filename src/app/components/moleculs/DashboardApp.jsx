@@ -167,17 +167,29 @@ export default function DashboardApp({ name }) {
             <div className="lb-cols">
               <div>
                 <h2>Buket per jenis</h2>
-                {CATEGORIES.map((k) => (
-                  <div className="lb-barrow" key={k}>
-                    <span>{LABEL[k] || k}</span>
-                    <i><b style={{ width: `${(counts[k] / max) * 100}%` }} /></i>
-                    <span>{counts[k]}</span>
-                  </div>
-                ))}
+                {loading
+                  ? CATEGORIES.map((k) => <div className="lb-sk" key={k} style={{ height: 14, margin: "16px 0" }} />)
+                  : CATEGORIES.map((k) => (
+                      <div className="lb-barrow" key={k}>
+                        <span>{LABEL[k] || k}</span>
+                        <i><b style={{ width: `${(counts[k] / max) * 100}%` }} /></i>
+                        <span>{counts[k]}</span>
+                      </div>
+                    ))}
               </div>
               <div>
                 <h2>Terakhir ditambahkan</h2>
-                {recent.length === 0 ? (
+                {loading ? (
+                  [0, 1, 2].map((i) => (
+                    <div className="lb-recent" key={i}>
+                      <div className="lb-sk" style={{ width: 48, height: 48, borderRadius: 12 }} />
+                      <div style={{ flex: 1 }}>
+                        <div className="lb-sk" style={{ height: 16, width: "60%", marginBottom: 8 }} />
+                        <div className="lb-sk" style={{ height: 14, width: "35%" }} />
+                      </div>
+                    </div>
+                  ))
+                ) : recent.length === 0 ? (
                   <p className="lb-muted">Belum ada buket. Tambahkan yang pertama lewat tombol di atas.</p>
                 ) : (
                   recent.map((p) => (
@@ -216,7 +228,18 @@ export default function DashboardApp({ name }) {
             </div>
 
             {loading ? (
-              <p className="lb-muted">Memuat katalog…</p>
+              <div role="status" aria-busy="true">
+                <span className="lb-sr">Memuat katalog…</span>
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <div className="lb-row" key={i}>
+                    <div className="lb-th lb-sk" />
+                    <div className="lb-nm"><div className="lb-sk" style={{ height: 16, width: "70%" }} /></div>
+                    <div className="lb-ct"><div className="lb-sk" style={{ height: 14, width: 70 }} /></div>
+                    <div className="lb-pr"><div className="lb-sk" style={{ height: 16, width: 90 }} /></div>
+                    <div className="lb-ac"><div className="lb-sk" style={{ height: 28, width: 100, borderRadius: 8 }} /></div>
+                  </div>
+                ))}
+              </div>
             ) : loadError ? (
               <div className="lb-state">
                 <b>Katalog belum bisa dimuat.</b>

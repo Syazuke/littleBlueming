@@ -35,6 +35,7 @@ const FormLogin = () => {
       setFormError("Email atau password salah. Coba lagi.");
       setIsLoading(false);
     } else {
+      window.dispatchEvent(new Event("lb:navstart"));
       router.push("/dashboard");
       router.refresh();
     }
