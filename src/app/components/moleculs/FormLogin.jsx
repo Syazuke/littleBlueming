@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthShell from "./AuthShell";
+import PasswordToggle from "../atoms/PasswordToggle";
 
 const FormLogin = () => {
   const router = useRouter();
@@ -58,9 +59,7 @@ const FormLogin = () => {
           <label htmlFor="pw">Password</label>
           <div className="lb-inp">
             <input id="pw" className="lb-in" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Masukkan password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!errors.password} />
-            <button type="button" className="lb-toggle" aria-pressed={showPassword} onClick={() => setShowPassword((s) => !s)}>
-              {showPassword ? "Sembunyikan" : "Tampilkan"}
-            </button>
+            <PasswordToggle shown={showPassword} onToggle={() => setShowPassword((s) => !s)} />
           </div>
           <div className="lb-msg" aria-live="polite">{errors.password}</div>
         </div>

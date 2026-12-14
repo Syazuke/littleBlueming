@@ -23,6 +23,9 @@ export default function DashboardApp({ name }) {
   const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState("");
   const [menu, setMenu] = useState(false);
+  const [askLogout, setAskLogout] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const logoutRef = useRef(null);
   const confirmRef = useRef(null);
 
   const load = useCallback(async () => {
@@ -59,6 +62,13 @@ export default function DashboardApp({ name }) {
     if (toDelete && !d.open) d.showModal();
     if (!toDelete && d.open) d.close();
   }, [toDelete]);
+
+  useEffect(() => {
+    const d = logoutRef.current;
+    if (!d) return;
+    if (askLogout && !d.open) d.showModal();
+    if (!askLogout && d.open) d.close();
+  }, [askLogout]);
 
   useEffect(() => {
     if (!toast) return;
@@ -130,7 +140,7 @@ export default function DashboardApp({ name }) {
           <a href="#akun" aria-current={view === "akun" ? "page" : undefined}>Ganti password</a>
           <div className="lb-sp" />
           <Link href="/">Buka toko</Link>
-          <button className="lb-lk" type="button" onClick={() => signOut({ callbackUrl: "/login" })}>
+          <button className="lb-lk" type="button" onClick={() => setAskLogout(true)}>
             Keluar
           </button>
         </nav>
@@ -251,6 +261,29 @@ export default function DashboardApp({ name }) {
             <button type="button" className="lb-btn lb-btn--out" onClick={() => setToDelete(null)} disabled={deleting}>Batal</button>
             <button type="button" className="lb-btn lb-btn--danger" onClick={confirmDelete} disabled={deleting}>
               {deleting ? "Menghapus…" : "Hapus buket"}
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog ref={logoutRef} className="lb-dlg" onClose={() => setAskLogout(false)} aria-labelledby="out-title">
+        <div className="lb-dlg-body">
+          <h2 id="out-title">Keluar dari dashboard?</h2>
+          <p className="lb-muted">Kamu perlu masuk lagi dengan email dan password untuk membuka dashboard.</p>
+          <div className="lb-dlg-act" style={{ marginTop: 20 }}>
+            <button type="button" className="lb-btn lb-btn--out" onClick={() => setAskLogout(false)} disabled={loggingOut}>
+              Batal
+            </button>
+            <button
+              type="button"
+              className="lb-btn lb-btn--fill"
+              disabled={loggingOut}
+              onClick={() => {
+                setLoggingOut(true);
+                signOut({ callbackUrl: "/login" });
+              }}
+            >
+              {loggingOut ? "Keluar…" : "Ya, keluar"}
             </button>
           </div>
         </div>

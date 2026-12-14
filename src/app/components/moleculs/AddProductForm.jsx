@@ -100,8 +100,13 @@ export default function AddProductForm({ onAdded }) {
           <div className={`lb-fld ${errors.image ? "is-err" : ""}`}>
             <span className="lb-lbl">Foto buket</span>
             <label className="lb-file">
-              <b>Pilih foto dari perangkat</b>
-              <span>PNG, WEBP, JPG, atau JPEG</span>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" x2="12" y1="3" y2="15" />
+              </svg>
+              <b>{image ? "Ganti foto" : "Pilih foto dari perangkat"}</b>
+              <span>{image ? image.name : "PNG, WEBP, JPG, atau JPEG"}</span>
               <input type="file" accept="image/*" onChange={handleImageChange} />
             </label>
             <div className="lb-msg">{errors.image}</div>

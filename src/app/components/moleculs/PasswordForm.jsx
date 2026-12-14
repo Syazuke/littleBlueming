@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PasswordToggle from "../atoms/PasswordToggle";
 
 export function PasswordField({ id, label, value, onChange, error, autoComplete }) {
   const [show, setShow] = useState(false);
@@ -17,9 +18,7 @@ export function PasswordField({ id, label, value, onChange, error, autoComplete 
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={!!error}
         />
-        <button type="button" className="lb-toggle" aria-pressed={show} onClick={() => setShow((s) => !s)}>
-          {show ? "Sembunyikan" : "Tampilkan"}
-        </button>
+        <PasswordToggle shown={show} onToggle={() => setShow((s) => !s)} />
       </div>
       <div className="lb-msg" aria-live="polite">{error}</div>
     </div>
