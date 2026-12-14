@@ -71,13 +71,11 @@ export default function PasswordForm() {
   }
 
   return (
-    <section>
-      <div className="lb-dhead">
+    <section className="lb-center">
+      <div className="lb-pagehead">
         <h1>Ganti password</h1>
+        <p className="lb-muted">Masukkan password lama, lalu pilih password baru minimal 8 karakter.</p>
       </div>
-      <p className="lb-muted" style={{ marginBottom: 22 }}>
-        Masukkan password lama, lalu pilih password baru minimal 8 karakter.
-      </p>
       <div className="lb-card">
         {done && <div className="lb-ok" role="status">Password berhasil diganti. Pakai password baru saat login berikutnya.</div>}
         {formError && <div className="lb-alert" role="alert">{formError}</div>}

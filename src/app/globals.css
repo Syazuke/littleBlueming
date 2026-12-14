@@ -405,3 +405,10 @@ h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
 .lb-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
 
 .lb-block { display: block; width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; }
+
+/* ===== Form di dashboard: rata tengah ===== */
+.lb-mn { margin-left: auto; margin-right: auto; }
+.lb-center { max-width: 640px; margin: 0 auto; }
+.lb-pagehead { text-align: center; margin-bottom: 22px; }
+.lb-pagehead h1 { font-size: clamp(34px, 4.6vw, 48px); margin-bottom: 8px; }
+.lb-card { margin-left: auto; margin-right: auto; }

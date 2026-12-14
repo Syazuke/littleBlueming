@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import EditProductModal from "../atoms/EditProductModal";
 import PasswordForm from "./PasswordForm";
+import AddProductForm from "./AddProductForm";
 import { CATEGORIES, rp } from "@/app/libs/format";
 
 const LABEL = { Uang: "Buket uang" };
@@ -42,7 +43,10 @@ export default function DashboardApp({ name }) {
   }, [load]);
 
   useEffect(() => {
-    const sync = () => setView(location.hash === "#katalog" ? "katalog" : location.hash === "#akun" ? "akun" : "ringkasan");
+    const sync = () => {
+      const h = location.hash;
+      setView(h === "#katalog" ? "katalog" : h === "#akun" ? "akun" : h === "#tambah" ? "tambah" : "ringkasan");
+    };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -108,7 +112,7 @@ export default function DashboardApp({ name }) {
         </div>
         <a href="#ringkasan" aria-current={view === "ringkasan" ? "page" : undefined}>Ringkasan</a>
         <a href="#katalog" aria-current={view === "katalog" ? "page" : undefined}>Katalog</a>
-        <Link href="/upload">Tambah buket</Link>
+        <a href="#tambah" aria-current={view === "tambah" ? "page" : undefined}>Tambah buket</a>
         <a href="#akun" aria-current={view === "akun" ? "page" : undefined}>Ganti password</a>
         <div className="lb-sp" />
         <Link href="/">Buka toko</Link>
@@ -130,7 +134,7 @@ export default function DashboardApp({ name }) {
                     : `${products.length} buket di katalog.`}
               </p>
               <div className="lb-btns">
-                <Link className="lb-btn lb-btn--white" href="/upload">Tambah buket</Link>
+                <a className="lb-btn lb-btn--white" href="#tambah">Tambah buket</a>
                 <a className="lb-btn lb-btn--line" href="#katalog">Buka katalog</a>
               </div>
             </div>
@@ -163,11 +167,19 @@ export default function DashboardApp({ name }) {
           </section>
         ) : view === "akun" ? (
           <PasswordForm />
+        ) : view === "tambah" ? (
+          <AddProductForm
+            onAdded={() => {
+              load();
+              setToast("Buket ditambahkan.");
+              location.hash = "#katalog";
+            }}
+          />
         ) : (
           <section>
             <div className="lb-dhead">
               <h1>Katalog</h1>
-              <Link className="lb-btn lb-btn--fill" href="/upload">Tambah buket</Link>
+              <a className="lb-btn lb-btn--fill" href="#tambah">Tambah buket</a>
             </div>
 
             <div className="lb-tools">
