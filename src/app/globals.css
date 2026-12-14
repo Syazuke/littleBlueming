@@ -79,7 +79,7 @@ h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
 .lb-muted { color: var(--muted); }
 
 /* ===== Tombol ===== */
-.lb-btn { display: inline-block; border: 0; border-radius: 999px; padding: 14px 28px; font-weight: 600; font-size: 16px; text-align: center; }
+.lb-btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 14px 28px; font-weight: 600; font-size: 16px; text-align: center; }
 .lb-btn--fill { background: var(--brand); color: var(--on-brand); }
 .lb-btn--white { background: #fff; color: #4860ba; }
 .lb-btn--line { border: 2px solid rgba(255,255,255,.7); color: #fff; background: transparent; }
@@ -162,7 +162,7 @@ h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
   .lb-g1 { left: calc(50% - 126px); }
   .lb-g2 { left: calc(50% - 6px); top: 72px; }
 }
-@media (max-width: 520px) { .lb-btns .lb-btn { flex: 1; } }
+@media (max-width: 520px) { .lb-btns .lb-btn { flex: 1 1 100%; } }
 
 /* ===== Bar jenis buket ===== */
 .lb-kinds { position: relative; z-index: 3; margin: -34px auto 0; max-width: 760px; display: flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-weight: 600; }
@@ -403,3 +403,5 @@ h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
 .lb-ok { background: var(--soft); color: var(--text); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; font-size: 15px; }
 .lb-olist { padding-left: 22px; display: grid; gap: 8px; }
 .lb-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+
+.lb-block { display: block; width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; }

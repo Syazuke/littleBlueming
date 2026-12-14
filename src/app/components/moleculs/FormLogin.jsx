@@ -55,10 +55,7 @@ const FormLogin = () => {
         </div>
 
         <div className={`lb-fld ${errors.password ? "is-err" : ""}`}>
-          <div className="lb-lblrow">
-            <label htmlFor="pw">Password</label>
-            <Link className="lb-link" href="/forgot-password">Lupa password?</Link>
-          </div>
+          <label htmlFor="pw">Password</label>
           <div className="lb-inp">
             <input id="pw" className="lb-in" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Masukkan password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!errors.password} />
             <button type="button" className="lb-toggle" aria-pressed={showPassword} onClick={() => setShowPassword((s) => !s)}>
@@ -71,6 +68,10 @@ const FormLogin = () => {
         <button className="lb-submit" type="submit" disabled={isLoading}>
           {isLoading ? "Memeriksa…" : "Masuk"}
         </button>
+
+        <Link className="lb-btn lb-btn--out lb-block" href="/forgot-password">
+          Lupa password?
+        </Link>
       </form>
     </AuthShell>
   );
