@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { CATEGORIES } from "@/app/libs/format";
 
-// Form tambah buket. Ditampilkan di dalam dashboard (/dashboard#tambah).
+// Form tambah buket. Ditampilkan di dalam dashboard (/dashboard/tambah).
 export default function AddProductForm({ onAdded }) {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");

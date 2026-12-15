@@ -1,5 +1,5 @@
-import { DashboardSkeleton } from "../components/atoms/Skeletons";
+import { DashRingkasanSkeleton } from "../components/atoms/Skeletons";
 
 export default function Loading() {
-  return <DashboardSkeleton />;
+  return <DashRingkasanSkeleton />;
 }

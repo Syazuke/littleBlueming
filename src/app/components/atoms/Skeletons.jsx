@@ -85,50 +85,81 @@ export function ProductSkeleton() {
   );
 }
 
-export function DashboardSkeleton() {
+export function DashRingkasanSkeleton() {
   return (
-    <Busy className="lb-app">
-      <aside className="lb-sb">
-        <div className="lb-sbtop">
-          <Sk dark h={37} w={124} r={10} />
-          <span className="lb-sbburger lb-sk lb-sk--dark" />
+    <Busy>
+      <div className="lb-banner">
+        <Sk light h={48} w="40%" style={{ marginBottom: 14 }} />
+        <Sk light h={18} w="30%" style={{ marginBottom: 24 }} />
+        <div className="lb-btns">
+          <Sk light h={46} w={150} r={999} />
+          <Sk light h={46} w={150} r={999} />
         </div>
-        <div className="lb-sbnav">
+      </div>
+      <div className="lb-cols">
+        <div>
+          <Sk h={26} w={180} style={{ marginBottom: 20 }} />
           {[0, 1, 2, 3].map((i) => (
-            <Sk dark key={i} h={40} r={12} />
+            <Sk key={i} h={14} style={{ margin: "16px 0" }} />
           ))}
         </div>
-      </aside>
-      <main className="lb-mn">
-        <div className="lb-banner">
-          <Sk light h={48} w="40%" style={{ marginBottom: 14 }} />
-          <Sk light h={18} w="30%" style={{ marginBottom: 24 }} />
-          <div className="lb-btns">
-            <Sk light h={46} w={150} r={999} />
-            <Sk light h={46} w={150} r={999} />
-          </div>
-        </div>
-        <div className="lb-cols">
-          <div>
-            <Sk h={26} w={180} style={{ marginBottom: 20 }} />
-            {[0, 1, 2, 3].map((i) => (
-              <Sk key={i} h={14} style={{ margin: "16px 0" }} />
-            ))}
-          </div>
-          <div>
-            <Sk h={26} w={220} style={{ marginBottom: 20 }} />
-            {[0, 1, 2].map((i) => (
-              <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: "12px 0" }}>
-                <Sk h={48} w={48} r={12} style={{ flex: "none" }} />
-                <div style={{ flex: 1 }}>
-                  <Sk h={16} w="60%" style={{ marginBottom: 8 }} />
-                  <Sk h={14} w="35%" />
-                </div>
+        <div>
+          <Sk h={26} w={220} style={{ marginBottom: 20 }} />
+          {[0, 1, 2].map((i) => (
+            <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: "12px 0" }}>
+              <Sk h={48} w={48} r={12} style={{ flex: "none" }} />
+              <div style={{ flex: 1 }}>
+                <Sk h={16} w="60%" style={{ marginBottom: 8 }} />
+                <Sk h={14} w="35%" />
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </main>
+      </div>
+    </Busy>
+  );
+}
+
+export function DashKatalogSkeleton() {
+  return (
+    <Busy>
+      <div className="lb-dhead">
+        <Sk h={44} w={180} />
+        <Sk h={48} w={150} r={999} />
+      </div>
+      <div className="lb-tools">
+        <Sk h={46} r={12} style={{ flex: 1, minWidth: 200 }} />
+        <Sk h={46} w={150} r={12} />
+      </div>
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <div className="lb-row" key={i}>
+          <div className="lb-th lb-sk" />
+          <div className="lb-nm"><Sk h={16} w="70%" /></div>
+          <div className="lb-ct"><Sk h={14} w={70} /></div>
+          <div className="lb-pr"><Sk h={16} w={90} /></div>
+          <div className="lb-ac"><Sk h={28} w={100} r={8} /></div>
+        </div>
+      ))}
+    </Busy>
+  );
+}
+
+export function DashFormSkeleton({ fields = 3 }) {
+  return (
+    <Busy className="lb-center">
+      <div className="lb-pagehead">
+        <Sk h={44} w="55%" style={{ margin: "0 auto 12px" }} />
+        <Sk h={16} w="75%" style={{ margin: "0 auto" }} />
+      </div>
+      <div className="lb-card">
+        {Array.from({ length: fields }).map((_, i) => (
+          <div key={i} style={{ marginBottom: 22 }}>
+            <Sk h={14} w={110} style={{ marginBottom: 10 }} />
+            <Sk h={50} r={14} />
+          </div>
+        ))}
+        <Sk h={54} r={14} />
+      </div>
     </Busy>
   );
 }

@@ -39,7 +39,7 @@ export default function ProductBrowser({ products, error, initialCategory = "Sem
           <p>Pilih yang kamu suka, lalu lanjut chat di WhatsApp. Nama buketnya otomatis terisi.</p>
           {isAdmin && (
             <div className="lb-btns" style={{ marginTop: 22 }}>
-              <Link className="lb-btn lb-btn--white" href="/dashboard#tambah">
+              <Link className="lb-btn lb-btn--white" href="/dashboard/tambah">
                 Tambah buket
               </Link>
               <Link className="lb-btn lb-btn--line" href="/dashboard">
