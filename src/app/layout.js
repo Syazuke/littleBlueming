@@ -7,6 +7,7 @@ import { FloatingActions } from "./components/moleculs/FloatingActions";
 import { Chrome } from "./components/moleculs/Chrome";
 import AuthProvider from "./components/moleculs/AuthProvider";
 import RouteProgress from "./components/atoms/RouteProgress";
+import ToastProvider from "./components/atoms/ToastProvider";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -27,14 +28,16 @@ export default function RootLayout({ children }) {
           <Suspense fallback={null}>
             <RouteProgress />
           </Suspense>
-          <Chrome>
-            <Navbar />
-          </Chrome>
-          {children}
-          <Chrome>
-            <Footer />
-            <FloatingActions />
-          </Chrome>
+          <ToastProvider>
+            <Chrome>
+              <Navbar />
+            </Chrome>
+            {children}
+            <Chrome>
+              <Footer />
+              <FloatingActions />
+            </Chrome>
+          </ToastProvider>
         </AuthProvider>
       </body>
     </html>
