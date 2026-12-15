@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 const NAV = [
   { href: "/dashboard", label: "Ringkasan", active: (p) => p === "/dashboard" },
+  { href: "/dashboard/statistik", label: "Statistik", active: (p) => p.startsWith("/dashboard/statistik") },
   { href: "/dashboard/katalog", label: "Katalog", active: (p) => p.startsWith("/dashboard/katalog") },
   { href: "/dashboard/tambah", label: "Tambah buket", active: (p) => p.startsWith("/dashboard/tambah") },
   { href: "/dashboard/akun", label: "Ganti password", active: (p) => p.startsWith("/dashboard/akun") },

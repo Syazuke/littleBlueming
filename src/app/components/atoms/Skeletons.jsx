@@ -164,6 +164,36 @@ export function DashFormSkeleton({ fields = 3 }) {
   );
 }
 
+export function DashStatSkeleton() {
+  return (
+    <Busy>
+      <div className="lb-dhead">
+        <Sk h={44} w={190} />
+        <Sk h={44} w={250} r={999} />
+      </div>
+      <Sk h={14} w="45%" style={{ marginBottom: 28 }} />
+      <div className="lb-sums">
+        <Sk h={64} w={150} />
+        <Sk h={64} w={150} />
+      </div>
+      <Sk h={200} r={16} style={{ margin: "8px 0 14px" }} />
+      <div className="lb-lists">
+        {[0, 1, 2].map((c) => (
+          <div key={c}>
+            <Sk h={24} w={150} style={{ marginBottom: 18 }} />
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{ margin: "14px 0" }}>
+                <Sk h={14} w="60%" style={{ marginBottom: 8 }} />
+                <Sk h={8} r={99} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Busy>
+  );
+}
+
 export function AuthSkeleton() {
   return (
     <Busy className="lb-login">
