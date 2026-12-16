@@ -49,3 +49,15 @@ model PageView {
   @@index([createdAt])
   @@index([visitorId, path, createdAt])
 }
+
+model WaClick {
+  id        String   @id @default(cuid())
+  path      String
+  visitorId String
+  label     String
+  device    String   @default("desktop")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, label, createdAt])
+}

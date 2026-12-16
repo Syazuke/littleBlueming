@@ -70,9 +70,7 @@ export default function DashStatistik({ stats, days }) {
           ))}
         </nav>
       </div>
-      <p className="lb-hint">
-        Jumlah orang yang membuka website. Kunjungan dari akun admin tidak dihitung.
-      </p>
+      <p className="lb-hint">Jumlah orang yang membuka website.</p>
 
       {stats.error ? (
         <div className="lb-state">
@@ -95,6 +93,17 @@ export default function DashStatistik({ stats, days }) {
             <div>
               <b>{fmt(stats.views)}</b>
               <span>kunjungan</span>
+            </div>
+            <div>
+              <b>{stats.wa ? fmt(stats.waPeople) : "–"}</b>
+              <span>orang mengklik WhatsApp</span>
+              <em className="lb-sub">
+                {stats.wa
+                  ? stats.visitors > 0
+                    ? `${Math.round((stats.waPeople / stats.visitors) * 100)}% dari pengunjung`
+                    : ""
+                  : "Belum aktif: jalankan npx prisma db push"}
+              </em>
             </div>
           </div>
 
@@ -139,13 +148,10 @@ export default function DashStatistik({ stats, days }) {
             <Rank title="Halaman dibuka" items={stats.pages} total={stats.views} label={(n) => PAGE[n] || n} />
             <Rank title="Perangkat" items={stats.devices} total={stats.views} label={(n) => DEVICE[n] || n} />
             <Rank title="Asal pengunjung" items={stats.refs} total={stats.views} label={refLabel} />
+            {stats.wa && (
+              <Rank title="Tombol WhatsApp yang diklik" items={stats.waLabels} total={stats.waClicks} label={(n) => n} />
+            )}
           </div>
-
-          <p className="lb-foot">
-            Pengunjung dihitung per hari: orang yang sama yang datang di hari berbeda dihitung lagi.
-            Membuka halaman yang sama berulang kali dalam 30 menit dihitung satu kunjungan.
-            Alamat IP tidak disimpan, dan data dihapus otomatis setelah 90 hari.
-          </p>
         </>
       )}
     </section>

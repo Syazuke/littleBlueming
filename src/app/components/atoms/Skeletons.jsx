@@ -175,10 +175,11 @@ export function DashStatSkeleton() {
       <div className="lb-sums">
         <Sk h={64} w={150} />
         <Sk h={64} w={150} />
+        <Sk h={64} w={190} />
       </div>
       <Sk h={200} r={16} style={{ margin: "8px 0 14px" }} />
       <div className="lb-lists">
-        {[0, 1, 2].map((c) => (
+        {[0, 1, 2, 3].map((c) => (
           <div key={c}>
             <Sk h={24} w={150} style={{ marginBottom: 18 }} />
             {[0, 1, 2].map((i) => (

@@ -19,7 +19,7 @@ const top = (map, n) =>
     .map(([name, count]) => ({ name, count }));
 
 // Fungsi murni (tanpa database) supaya mudah diuji.
-export function aggregate(rows, days, now = new Date()) {
+export function aggregate(rows, days, now = new Date(), waRows = []) {
   const keys = [];
   for (let i = days - 1; i >= 0; i--) keys.push(dayKey(new Date(now.getTime() - i * DAY)));
 
@@ -39,6 +39,19 @@ export function aggregate(rows, days, now = new Date()) {
     refs.set(ref, (refs.get(ref) || 0) + 1);
   }
 
+  // Klik tombol WhatsApp: jumlah orang (unik per hari) dan jumlah klik.
+  const waDay = new Map(keys.map((k) => [k, new Set()]));
+  const waLabels = new Map();
+  let waClicks = 0;
+  for (const r of waRows) {
+    const set = waDay.get(dayKey(r.createdAt));
+    if (!set) continue;
+    set.add(r.visitorId);
+    waClicks++;
+    waLabels.set(r.label, (waLabels.get(r.label) || 0) + 1);
+  }
+  const waPeople = [...waDay.values()].reduce((a, s) => a + s.size, 0);
+
   const series = keys.map((key) => {
     const b = perDay.get(key);
     return { key, views: b.views, visitors: b.set.size };
@@ -54,6 +67,9 @@ export function aggregate(rows, days, now = new Date()) {
     pages: top(pages, 5),
     devices: top(devices, 3),
     refs: top(refs, 5),
+    waPeople,
+    waClicks,
+    waLabels: top(waLabels, 5),
   };
 }
 
@@ -64,7 +80,20 @@ export async function getStats(days) {
       select: { path: true, visitorId: true, device: true, referrer: true, createdAt: true },
       take: 200000,
     });
-    return { ...aggregate(rows, days), error: false };
+    // Klik WhatsApp diambil terpisah: kalau tabelnya belum dibuat, kunjungan tetap tampil.
+    let waRows = [];
+    let wa = true;
+    try {
+      waRows = await prisma.waClick.findMany({
+        where: { createdAt: { gte: rangeStart(days) } },
+        select: { visitorId: true, label: true, createdAt: true },
+        take: 200000,
+      });
+    } catch (e) {
+      wa = false;
+      console.error("Gagal mengambil klik WhatsApp:", e.message);
+    }
+    return { ...aggregate(rows, days, new Date(), waRows), wa, error: false };
   } catch (error) {
     console.error("Gagal mengambil statistik:", error);
     return { error: true };
