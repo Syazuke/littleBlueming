@@ -54,7 +54,7 @@ export function aggregate(rows, days, now = new Date(), waRows = []) {
 
   const series = keys.map((key) => {
     const b = perDay.get(key);
-    return { key, views: b.views, visitors: b.set.size };
+    return { key, views: b.views, visitors: b.set.size, wa: waDay.get(key).size };
   });
   // "Pengunjung" dijumlahkan per hari: orang yang sama di hari berbeda dihitung lagi.
   const views = series.reduce((a, s) => a + s.views, 0);

@@ -110,20 +110,21 @@ export default function DashStatistik({ stats, days }) {
           {days > 1 && (
             <>
               {(() => {
-                const max = Math.max(1, ...stats.series.map((s) => s.views));
+                const max = Math.max(1, ...stats.series.map((s) => Math.max(s.views, s.wa || 0)));
                 const step = stats.series.length > 10 ? 5 : 1;
                 return (
-                  <div className="lb-chart" role="img" aria-label={`Grafik pengunjung dan kunjungan per hari, ${current.label}`}>
+                  <div className="lb-chart" role="img" aria-label={`Grafik pengunjung, kunjungan, dan klik WhatsApp per hari, ${current.label}`}>
                     {stats.series.map((s, i) => {
                       const { day, mon } = parts(s.key);
                       const show = i === 0 || i === stats.series.length - 1 || i % step === 0;
                       const ratio = s.views ? (s.visitors / s.views) * 100 : 0;
                       return (
-                        <div className="lb-col" key={s.key} title={`${day} ${mon}: ${s.visitors} pengunjung, ${s.views} kunjungan`}>
+                        <div className="lb-col" key={s.key} title={`${day} ${mon}: ${s.visitors} pengunjung, ${s.views} kunjungan${stats.wa ? `, ${s.wa} klik WhatsApp` : ""}`}>
                           <div className="lb-colbar">
                             <i style={{ height: `${(s.views / max) * 100}%` }}>
                               <b style={{ height: `${ratio}%` }} />
                             </i>
+                            {stats.wa && <u style={{ height: `${((s.wa || 0) / max) * 100}%` }} />}
                           </div>
                           <span>{show ? (i === 0 || day === 1 ? `${day} ${mon}` : day) : ""}</span>
                         </div>
@@ -135,10 +136,11 @@ export default function DashStatistik({ stats, days }) {
               <div className="lb-legend" aria-hidden="true">
                 <span><i className="lb-dot lb-dot--visit" /> Pengunjung</span>
                 <span><i className="lb-dot lb-dot--view" /> Kunjungan</span>
+                {stats.wa && <span><i className="lb-dot lb-dot--wa" /> Klik WhatsApp</span>}
               </div>
               <ul className="lb-sr">
                 {stats.series.map((s) => (
-                  <li key={s.key}>{s.key}: {s.visitors} pengunjung, {s.views} kunjungan</li>
+                  <li key={s.key}>{s.key}: {s.visitors} pengunjung, {s.views} kunjungan{stats.wa ? `, ${s.wa} klik WhatsApp` : ""}</li>
                 ))}
               </ul>
             </>
