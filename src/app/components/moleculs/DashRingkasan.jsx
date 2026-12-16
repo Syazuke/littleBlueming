@@ -4,7 +4,7 @@ import { CATEGORIES, rp } from "@/app/libs/format";
 
 const LABEL = { Uang: "Buket uang" };
 
-export default function DashRingkasan({ name, products, error }) {
+export default function DashRingkasan({ name, products, error, pendingReviews = 0 }) {
   const counts = {};
   CATEGORIES.forEach((k) => (counts[k] = products.filter((p) => p.category === k).length));
   const max = Math.max(1, ...Object.values(counts));
@@ -14,7 +14,16 @@ export default function DashRingkasan({ name, products, error }) {
     <section>
       <div className="lb-banner">
         <h1>Halo, {name}.</h1>
-        <p>{error ? "Katalog belum bisa dimuat." : `${products.length} buket di katalog.`}</p>
+        <p style={{ marginBottom: pendingReviews > 0 ? 8 : undefined }}>
+          {error ? "Katalog belum bisa dimuat." : `${products.length} buket di katalog.`}
+        </p>
+        {pendingReviews > 0 && (
+          <p>
+            <Link className="lb-bl" href="/dashboard/ulasan?filter=menunggu">
+              {pendingReviews} ulasan menunggu persetujuan
+            </Link>
+          </p>
+        )}
         <div className="lb-btns">
           <Link className="lb-btn lb-btn--white" href="/dashboard/tambah">Tambah buket</Link>
           <Link className="lb-btn lb-btn--line" href="/dashboard/katalog">Buka katalog</Link>

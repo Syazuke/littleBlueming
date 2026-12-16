@@ -195,6 +195,28 @@ export function DashStatSkeleton() {
   );
 }
 
+export function DashUlasanSkeleton() {
+  return (
+    <Busy>
+      <Sk h={44} w={160} style={{ marginBottom: 12 }} />
+      <Sk h={14} w="50%" style={{ marginBottom: 24 }} />
+      <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
+        <Sk h={40} w={110} r={999} />
+        <Sk h={40} w={130} r={999} />
+        <Sk h={40} w={110} r={999} />
+      </div>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} style={{ borderTop: "1px solid var(--line)", padding: "20px 0" }}>
+          <Sk h={18} w="35%" style={{ marginBottom: 12 }} />
+          <Sk h={16} w="90%" style={{ marginBottom: 8 }} />
+          <Sk h={16} w="60%" style={{ marginBottom: 16 }} />
+          <Sk h={30} w={220} r={8} />
+        </div>
+      ))}
+    </Busy>
+  );
+}
+
 export function AuthSkeleton() {
   return (
     <Busy className="lb-login">
