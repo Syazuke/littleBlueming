@@ -9,6 +9,7 @@ import AuthProvider from "./components/moleculs/AuthProvider";
 import RouteProgress from "./components/atoms/RouteProgress";
 import ToastProvider from "./components/atoms/ToastProvider";
 import PageTracker from "./components/atoms/PageTracker";
+import SessionGuard from "./components/atoms/SessionGuard";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           </Suspense>
           <ToastProvider>
             <PageTracker />
+            <SessionGuard />
             <Chrome>
               <Navbar />
             </Chrome>

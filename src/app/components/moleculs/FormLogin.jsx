@@ -4,6 +4,7 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { markActivityNow } from "@/app/libs/session";
 import AuthShell from "./AuthShell";
 import PasswordToggle from "../atoms/PasswordToggle";
 import { useToast } from "../atoms/ToastProvider";
@@ -28,6 +29,15 @@ const FormLogin = () => {
       passwordRef.current?.focus();
     }
   }, [isLoading]);
+
+  // Muncul setelah keluar otomatis karena tidak ada aktivitas.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get("sesi") === "habis") {
+      toast.info("Sesi berakhir karena tidak ada aktivitas selama 20 menit. Silakan masuk lagi.", { duration: 9000 });
+      window.history.replaceState(null, "", "/login");
+    }
+  }, [toast]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -64,6 +74,7 @@ const FormLogin = () => {
       return;
     }
 
+    markActivityNow();
     toast.success("Berhasil masuk. Mengalihkan ke dashboard…");
     setRedirecting(true);
     window.dispatchEvent(new Event("lb:navstart"));

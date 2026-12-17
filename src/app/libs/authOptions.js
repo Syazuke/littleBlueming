@@ -1,6 +1,7 @@
 import CredentialsProvider from "next-auth/providers/credentials"; // Ini yang tadi terlewat
 import prisma from "@/app/libs/prisma"; // Pastikan path ini sama dengan yang di file setup tadi
 import bcrypt from "bcrypt";
+import { SESSION_MAX_AGE_S } from "@/app/libs/session";
 
 export const authOptions = {
   providers: [
@@ -42,6 +43,11 @@ export const authOptions = {
   ],
   session: {
     strategy: "jwt",
+    // Diperpanjang otomatis selama admin aktif (lihat SessionGuard).
+    maxAge: SESSION_MAX_AGE_S,
+  },
+  jwt: {
+    maxAge: SESSION_MAX_AGE_S,
   },
   pages: {
     signIn: "/login",
