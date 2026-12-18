@@ -1,5 +1,5 @@
 // Aturan ulasan. Aman dipakai di server dan di browser (tanpa Prisma).
-export const LIMITS = { name: 40, context: 60, message: 400, minMessage: 5 };
+export const LIMITS = { name: 40, context: 60, message: 100, minMessage: 2, maxWords: 5 };
 export const STATUSES = ["pending", "published"];
 
 // "Gina" -> "G***", "Dinda Putri" -> "D**** P****"
@@ -10,6 +10,29 @@ export function maskName(name) {
     .filter(Boolean)
     .map((w) => w.charAt(0) + "*".repeat(Math.max(w.length - 1, 0)))
     .join(" ");
+}
+
+export function countWords(text) {
+  return String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
+}
+
+// Memotong teks setelah kata ke-n (untuk membatasi ketikan di kolom).
+export function limitWords(text, n = LIMITS.maxWords) {
+  const s = String(text ?? "").replace(/^\s+/, "");
+  let count = 0;
+  let end = s.length;
+  const re = /\S+/g;
+  let m;
+  while ((m = re.exec(s))) {
+    count++;
+    if (count === n) {
+      end = m.index + m[0].length;
+      break;
+    }
+  }
+  const cut = s.slice(0, end);
+  // Boleh ada satu spasi di ujung selama belum melewati batas, supaya enak diketik.
+  return count >= n ? cut + (s.slice(end).match(/^\s/) ? " " : "") : s;
 }
 
 // Rapikan teks: buang karakter kontrol, satukan spasi dan baris baru.
@@ -39,6 +62,7 @@ export function validateReview(input, { requireName = true } = {}) {
 
   if (!message) errors.message = "Tulis ulasannya dulu.";
   else if (message.length < LIMITS.minMessage) errors.message = `Ulasan minimal ${LIMITS.minMessage} karakter.`;
+  else if (countWords(message) > LIMITS.maxWords) errors.message = `Ulasan maksimal ${LIMITS.maxWords} kata.`;
   else if (message.length > LIMITS.message) errors.message = `Ulasan maksimal ${LIMITS.message} karakter.`;
   else if (LINK.test(message)) errors.message = "Ulasan tidak boleh berisi tautan.";
 

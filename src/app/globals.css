@@ -546,3 +546,24 @@ fieldset.lb-stars-in { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .lb-chk { display: flex; align-items: flex-start; gap: 10px; margin: -4px 0 18px; font-weight: 600; font-size: 15px; cursor: pointer; }
 .lb-chk input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand); }
 .lb-fld label .lb-muted, .lb-stars-in legend .lb-muted { font-weight: 400; }
+
+/* ===== Popup produk: tombol X ===== */
+.lb-dlg:focus { outline: none; }
+.lb-x { position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(19,27,69,.7); color: #fff; backdrop-filter: blur(4px); }
+.lb-x:hover { background: rgba(19,27,69,.9); }
+.lb-x:focus-visible { outline-color: #fff; }
+.lb-pop-body h2 { overflow-wrap: anywhere; }
+
+/* ===== Nama panjang: satu baris dengan "…" supaya tampilan tetap sejajar ===== */
+.lb-prod h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+.lb-gt-name { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+.lb-recent > span { flex: 1; min-width: 0; }
+.lb-recent > span > b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-recent > span > span { display: block; }
+.lb-rv-who { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-quotes cite { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Kolom grid boleh menyusut, supaya nama panjang terpotong "…" dan tidak melebarkan kolom */
+.lb-prod { min-width: 0; }
+.lb-prods > * { min-width: 0; }

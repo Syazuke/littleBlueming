@@ -102,7 +102,7 @@ export default function KatalogView({ products, error, justAdded }) {
           {filtered.map((p) => (
             <div className="lb-row" key={p.id}>
               <div className="lb-th"><Image src={p.image} alt="" fill sizes="48px" /></div>
-              <div className="lb-nm">{p.name}</div>
+              <div className="lb-nm" title={p.name}>{p.name}</div>
               <div className="lb-ct">{LABEL[p.category] || p.category}</div>
               <div className="lb-pr">{rp(p.price)}</div>
               <div className="lb-ac">

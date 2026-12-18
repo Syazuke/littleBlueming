@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "../atoms/ToastProvider";
-import { LIMITS, maskName, validateReview } from "@/app/libs/reviewRules";
+import { LIMITS, countWords, limitWords, maskName, validateReview } from "@/app/libs/reviewRules";
 
 export default function ReviewDialog() {
   const dlg = useRef(null);
@@ -123,11 +123,11 @@ export default function ReviewDialog() {
           </fieldset>
 
           <div className={`lb-fld ${errors.message ? "is-err" : ""}`}>
-            <label htmlFor="rv-msg">Ulasanmu</label>
-            <textarea id="rv-msg" className="lb-in" rows={4} value={message} onChange={(e) => { setMessage(e.target.value); clearErr("message"); }} />
+            <label htmlFor="rv-msg">Ulasanmu <span className="lb-muted">(maksimal {LIMITS.maxWords} kata)</span></label>
+            <textarea id="rv-msg" className="lb-in" rows={2} value={message} placeholder="Contoh: Lucu banget, rapi sekali" onChange={(e) => { setMessage(limitWords(e.target.value)); clearErr("message"); }} />
             <div className="lb-msg lb-msg--split">
               <span>{errors.message}</span>
-              <span className="lb-muted">{message.length}/{LIMITS.message}</span>
+              <span className="lb-muted">{countWords(message)}/{LIMITS.maxWords} kata</span>
             </div>
           </div>
 

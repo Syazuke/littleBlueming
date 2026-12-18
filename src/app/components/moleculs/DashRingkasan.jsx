@@ -49,7 +49,7 @@ export default function DashRingkasan({ name, products, error, pendingReviews = 
             recent.map((p) => (
               <div className="lb-recent" key={p.id}>
                 <Image src={p.image} alt="" width={48} height={48} />
-                <span><b>{p.name}</b><br /><span className="lb-muted">{rp(p.price)}</span></span>
+                <span><b title={p.name}>{p.name}</b><span className="lb-muted">{rp(p.price)}</span></span>
               </div>
             ))
           )}

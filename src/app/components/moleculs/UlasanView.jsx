@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Stars from "../atoms/Stars";
 import { useToast } from "../atoms/ToastProvider";
-import { LIMITS, validateReview } from "@/app/libs/reviewRules";
+import { LIMITS, countWords, limitWords, validateReview } from "@/app/libs/reviewRules";
 
 const FILTERS = [
   { id: "semua", label: "Semua" },
@@ -178,7 +178,7 @@ export default function UlasanView({ reviews, error, initialFilter = "semua" }) 
             shown.map((r) => (
               <article className="lb-rv" key={r.id}>
                 <div className="lb-rv-head">
-                  <div>
+                  <div className="lb-rv-who" title={r.context ? `${r.name}, ${r.context}` : r.name}>
                     <b>{r.name}</b>
                     {r.context && <span className="lb-muted">, {r.context}</span>}
                   </div>
@@ -226,11 +226,11 @@ export default function UlasanView({ reviews, error, initialFilter = "semua" }) 
             </select>
           </div>
           <div className={`lb-fld ${errors.message ? "is-err" : ""}`}>
-            <label htmlFor="ed-msg">Ulasan</label>
-            <textarea id="ed-msg" className="lb-in" rows={4} value={f.message} onChange={(e) => edit("message", e.target.value)} />
+            <label htmlFor="ed-msg">Ulasan <span className="lb-muted">(maksimal {LIMITS.maxWords} kata)</span></label>
+            <textarea id="ed-msg" className="lb-in" rows={2} value={f.message} onChange={(e) => edit("message", limitWords(e.target.value))} />
             <div className="lb-msg lb-msg--split">
               <span>{errors.message}</span>
-              <span className="lb-muted">{f.message.length}/{LIMITS.message}</span>
+              <span className="lb-muted">{countWords(f.message)}/{LIMITS.maxWords} kata</span>
             </div>
           </div>
           <div className="lb-dlg-act">

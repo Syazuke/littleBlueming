@@ -21,7 +21,7 @@ export async function Testimoni() {
             <blockquote key={r.id}>
               <Stars value={r.rating} />
               “{r.message}”
-              <cite>
+              <cite title={r.context ? `${r.name}, ${r.context}` : r.name}>
                 {r.name}
                 {r.context ? `, ${r.context}` : ""}
               </cite>

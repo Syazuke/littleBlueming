@@ -10,7 +10,7 @@ function Tag({ product, cls }) {
           <Image src={product.image} alt={product.name} fill sizes="160px" priority />
         )}
       </div>
-      {product.name}
+      <b className="lb-gt-name">{product.name}</b>
       <span>{rp(product.price)}</span>
     </div>
   );
