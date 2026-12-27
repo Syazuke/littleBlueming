@@ -16,9 +16,15 @@ export const authOptions = {
           throw new Error("Email dan password wajib diisi");
         }
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
-        });
+        let user;
+        try {
+          user = await prisma.user.findUnique({
+            where: { email: credentials.email },
+          });
+        } catch (error) {
+          console.error("[auth] Gagal mengakses database saat login:", error);
+          throw new Error("Database tidak dapat diakses");
+        }
 
         if (!user) {
           throw new Error("Email tidak terdaftar");

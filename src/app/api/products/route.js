@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/app/libs/prisma";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/libs/authOptions";
+import { ADMIN_EMAIL } from "@/app/libs/format";
 import { v2 as cloudinary } from "cloudinary";
 
 cloudinary.config({
@@ -30,7 +31,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || session.user.email !== "admin@buket.com") {
+    if (!session || session.user?.email !== ADMIN_EMAIL) {
       return NextResponse.json({ error: "Akses ditolak" }, { status: 401 });
     }
 

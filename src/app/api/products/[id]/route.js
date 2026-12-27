@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import prisma from "@/app/libs/prisma";
 import { authOptions } from "@/app/libs/authOptions";
+import { ADMIN_EMAIL } from "@/app/libs/format";
 
 export async function PUT(request, { params }) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || session.user.email !== "admin@buket.com") {
+    if (!session || session.user?.email !== ADMIN_EMAIL) {
       return NextResponse.json(
         { error: "Tidak diizinkan! Anda bukan admin." },
         { status: 401 },
@@ -43,7 +44,7 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || session.user.email !== "admin@buket.com") {
+    if (!session || session.user?.email !== ADMIN_EMAIL) {
       return NextResponse.json(
         { error: "Tidak diizinkan! Anda bukan admin." },
         { status: 401 },

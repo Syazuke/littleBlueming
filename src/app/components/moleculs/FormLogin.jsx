@@ -63,11 +63,13 @@ const FormLogin = () => {
     }
 
     if (res?.error) {
-      toast.error(
+      const message =
         res.error === "network"
           ? "Koneksi bermasalah. Coba lagi sebentar."
-          : "Email atau password salah. Coba lagi.",
-      );
+          : res.error === "Database tidak dapat diakses"
+            ? "Server tidak dapat terhubung ke database. Coba lagi beberapa saat."
+            : "Gagal masuk. Pastikan email dan password benar, lalu coba lagi beberapa saat.";
+      toast.error(message);
       setPassword("");
       setIsLoading(false);
       focusPassword.current = true; // fokus diberikan setelah kolom aktif lagi
